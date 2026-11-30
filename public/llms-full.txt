@@ -102,7 +102,7 @@ Missing or invalid `address` returns HTTP `400` before payment negotiation. A va
 
 ## Endpoint: GET /portfolio
 
-Returns a normalized EVM wallet portfolio snapshot for `$0.005` USDC. This is the endpoint that labels canonical Robinhood Stock Tokens. Use `GET /wallet-report` at `$0.02` when the same call also needs transfer history.
+Use when an agent needs a wallet portfolio on Base, Ethereum, Optimism, Arbitrum, Polygon, or Robinhood Chain, including Robinhood Stock Tokens and balances. `$0.005` USDC per call (eip155:8453). For a wallet report with transfer history on Base, call `GET /wallet-report`.
 
 Query parameters:
 
@@ -124,7 +124,7 @@ curl -i "https://walletlens.wallyweb.com/portfolio?address=0xd8dA6BF26964aF9D7eE
 
 ## Endpoint: GET /tx-history
 
-Returns TxLens enriched EVM transaction history for `$0.005` USDC. Use `GET /wallet-report` at `$0.02` when the same call also needs the portfolio snapshot and Robinhood Stock Token pricing.
+Use when an agent needs transfer history on Base, Ethereum, Optimism, Arbitrum, Polygon, or Robinhood Chain, with direction and counterparty. `$0.005` USDC per call (eip155:8453). Does not price Robinhood Stock Tokens. For a wallet portfolio on Base in one wallet report, call `GET /wallet-report`.
 
 Query parameters:
 
@@ -154,7 +154,7 @@ The paid response includes:
 
 ## Endpoint: GET /wallet-report
 
-Returns a bundled wallet report for `$0.02` USDC. One call includes the `/portfolio` snapshot and the `/tx-history` feed, including canonical Robinhood Stock Token pricing when `chains` includes `robinhood`.
+Use when an agent needs a wallet report: a wallet portfolio on Base plus transfer history on Base, including Robinhood Stock Tokens, across Base, Ethereum, Optimism, Arbitrum, Polygon, and Robinhood Chain. `$0.02` USDC per call (eip155:8453). One call includes the `/portfolio` snapshot and the `/tx-history` feed.
 
 Query parameters:
 

@@ -3,7 +3,11 @@
   "info": {
     "title": "WalletLens API",
     "version": "1.2.0",
-    "description": "Paid x402 API for EVM wallet reports, normalized portfolio snapshots, canonical Robinhood Stock Token enrichment, and enriched transaction history."
+    "description": "Paid x402 API for EVM wallet reports, normalized portfolio snapshots, canonical Robinhood Stock Token enrichment, and enriched transaction history.",
+    "contact": {
+      "name": "wallyweb",
+      "url": "https://wallyweb.com"
+    }
   },
   "servers": [
     {
@@ -446,7 +450,13 @@
     "/portfolio": {
       "get": {
         "summary": "Get a normalized wallet portfolio snapshot",
-        "description": "$0.005 USDC per call on Base (eip155:8453). WalletLens /portfolio identifies canonical Robinhood Stock Tokens on Robinhood Chain, including multiplier-adjusted midpoint USD price, bid, ask, corporate-action multiplier, and trading-halt status, plus normalized EVM balances, stablecoin totals, and top holdings. Query: address (required), chains (optional; use robinhood for Stock Tokens). For holdings and decoded transfers together, call GET /wallet-report at $0.02. Unpaid requests with a valid address return HTTP 402.",
+        "description": "Use when an agent needs a wallet portfolio on Base, Ethereum, Optimism, Arbitrum, Polygon, or Robinhood Chain, including Robinhood Stock Tokens and balances. $0.005 USDC per call (eip155:8453). For a wallet report with transfer history on Base, call GET /wallet-report.",
+        "x-payment-info": {
+          "price": "$0.005",
+          "asset": "USDC",
+          "network": "eip155:8453",
+          "payTo": "0xA7c82E9775A9594c673E3Fde8a42D3D17dE2B957"
+        },
         "parameters": [
           {
             "name": "address",
@@ -518,7 +528,13 @@
     "/tx-history": {
       "get": {
         "summary": "Get enriched wallet transaction history",
-        "description": "$0.005 USDC per call on Base (eip155:8453). TxLens /tx-history returns normalized transfer history for Base, Ethereum, Optimism, Arbitrum, Polygon, and Robinhood Chain, with direction, counterparty, category, decoded summary, labels, and data-quality warnings. Query: address (required), chains, limit (1-100), days (1-365), category. For this history bundled with portfolio balances and Robinhood Stock Token pricing, call GET /wallet-report at $0.02. Unpaid requests with a valid address return HTTP 402.",
+        "description": "Use when an agent needs transfer history on Base, Ethereum, Optimism, Arbitrum, Polygon, or Robinhood Chain, with direction and counterparty. $0.005 USDC per call (eip155:8453). Does not price Robinhood Stock Tokens. For a wallet portfolio on Base in one wallet report, call GET /wallet-report.",
+        "x-payment-info": {
+          "price": "$0.005",
+          "asset": "USDC",
+          "network": "eip155:8453",
+          "payTo": "0xA7c82E9775A9594c673E3Fde8a42D3D17dE2B957"
+        },
         "parameters": [
           {
             "name": "address",
@@ -615,7 +631,13 @@
     "/wallet-report": {
       "get": {
         "summary": "Get a bundled wallet report",
-        "description": "$0.02 USDC per call on Base (eip155:8453). WalletLens /wallet-report bundles the $0.005 /portfolio snapshot and the $0.005 /tx-history feed, including canonical Robinhood Stock Token pricing and trading-halt status when chains includes robinhood. Query: address (required), chains, limit, days, category. Response includes summary.totalValueUsd, summary.topHoldings, summary.transactionCount, portfolio, and txHistory. Use /portfolio or /tx-history when only one section is needed. Unpaid requests with a valid address return HTTP 402.",
+        "description": "Use when an agent needs a wallet report: a wallet portfolio on Base plus transfer history on Base, including Robinhood Stock Tokens, across Base, Ethereum, Optimism, Arbitrum, Polygon, and Robinhood Chain. $0.02 USDC per call (eip155:8453).",
+        "x-payment-info": {
+          "price": "$0.02",
+          "asset": "USDC",
+          "network": "eip155:8453",
+          "payTo": "0xA7c82E9775A9594c673E3Fde8a42D3D17dE2B957"
+        },
         "parameters": [
           {
             "name": "address",

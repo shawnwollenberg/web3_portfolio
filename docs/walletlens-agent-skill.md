@@ -22,9 +22,9 @@ Use this skill when an agent needs EVM wallet intelligence, a normalized portfol
 - Payment protocol: x402
 - Payment network: Base mainnet, `eip155:8453`
 - Facilitator: Coinbase CDP
-- `GET /portfolio`: `$0.005` USDC. Canonical Robinhood Stock Tokens plus normalized balances. Use `/wallet-report` when transfers are also needed.
-- `GET /tx-history`: `$0.005` USDC. Direction, counterparty, decoded summary, and labels. Use `/wallet-report` when portfolio pricing is also needed.
-- `GET /wallet-report`: `$0.02` USDC. Portfolio and transaction history in one response.
+- `GET /portfolio`: Use when an agent needs a wallet portfolio on Base, Ethereum, Optimism, Arbitrum, Polygon, or Robinhood Chain, including Robinhood Stock Tokens and balances. `$0.005` USDC per call. For a wallet report with transfer history on Base, call `/wallet-report`.
+- `GET /tx-history`: Use when an agent needs transfer history on Base, Ethereum, Optimism, Arbitrum, Polygon, or Robinhood Chain. `$0.005` USDC per call. Does not price Robinhood Stock Tokens. For a wallet portfolio on Base in one wallet report, call `/wallet-report`.
+- `GET /wallet-report`: Use when an agent needs a wallet report: a wallet portfolio on Base plus transfer history on Base, including Robinhood Stock Tokens, across Base, Ethereum, Optimism, Arbitrum, Polygon, and Robinhood Chain. `$0.02` USDC per call.
 
 ## MCP Setup
 

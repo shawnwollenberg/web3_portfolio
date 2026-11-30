@@ -30,14 +30,19 @@ const walletReportPrice = config.x402WalletReportPriceUsd;
 // detail stays in the Bazaar schemas, OpenAPI, and llms.txt.
 export const CDP_RESOURCE_DESCRIPTION_MAX = 450;
 
+// ResourceInfoSchema allows at most 5 tags. These five cover wallet portfolio,
+// transfer history, and Robinhood Stock Token queries. balances, tx-history,
+// base, and evm stay in the description because a sixth tag is dropped.
+const bazaarTags = ["wallet", "portfolio", "transfers", "robinhood", "stock-tokens"];
+
 const portfolioDescription =
-  `$${portfolioPrice} USDC per call on Base (eip155:8453). Canonical Robinhood Stock Tokens plus EVM balances on base, ethereum, optimism, arbitrum, polygon, and robinhood. Price, bid/ask, and halt status on robinhood. recentActivity skips robinhood. Holdings plus transfers: GET /wallet-report ($${walletReportPrice}).`;
+  `Use when an agent needs a wallet portfolio on Base, Ethereum, Optimism, Arbitrum, Polygon, or Robinhood Chain, including Robinhood Stock Tokens and balances. $${portfolioPrice} USDC per call (eip155:8453). For a wallet report with transfer history on Base, call GET /wallet-report.`;
 
 const txHistoryDescription =
-  `$${txHistoryPrice} USDC per call on Base (eip155:8453). Transfer history on base, ethereum, optimism, arbitrum, polygon, and robinhood: direction, counterparty, category, and decoded summaries. Internal traces are unavailable on robinhood. Query: address, chains, limit, days, category. With portfolio: GET /wallet-report ($${walletReportPrice}).`;
+  `Use when an agent needs transfer history on Base, Ethereum, Optimism, Arbitrum, Polygon, or Robinhood Chain, with direction and counterparty. $${txHistoryPrice} USDC per call (eip155:8453). Does not price Robinhood Stock Tokens. For a wallet portfolio on Base in one wallet report, call GET /wallet-report.`;
 
 const walletReportDescription =
-  `$${walletReportPrice} USDC per call on Base (eip155:8453). Bundles the $${portfolioPrice} portfolio snapshot and $${txHistoryPrice} transfer history on the same six chains, including canonical Robinhood Stock Token prices and halt status. recentActivity skips robinhood. Query: address, chains, limit, days, category.`;
+  `Use when an agent needs a wallet report: a wallet portfolio on Base plus transfer history on Base, including Robinhood Stock Tokens, across Base, Ethereum, Optimism, Arbitrum, Polygon, and Robinhood Chain. $${walletReportPrice} USDC per call (eip155:8453).`;
 
 export const paymentRouteConfig = {
   "GET /portfolio": paidRoute("/portfolio", portfolioPrice, portfolioDescription, {
@@ -124,6 +129,8 @@ function paidRoute(
     resource: `${config.publicBaseUrl}${path}`,
     description,
     mimeType: "application/json" as const,
+    serviceName: "walletLens",
+    tags: bazaarTags,
     extensions: {
       ...declareDiscoveryExtension(discovery)
     }
