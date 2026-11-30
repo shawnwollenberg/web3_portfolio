@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { FACILITATOR_RETRY_AFTER_SECONDS } from "./supported-cache.js";
 
 export function isTimeoutError(cause: unknown): boolean {
   if (!cause || typeof cause !== "object") return false;
@@ -14,7 +15,7 @@ export function providerError(message: string, options?: { timeout?: boolean }) 
   return error;
 }
 
-export function toHttpError(error: unknown): { status: number; body: Record<string, unknown> } {
+export function toHttpError(error: unknown): { status: number; retryAfter?: number; body: Record<string, unknown> } {
   if (isJsonParseError(error)) {
     return {
       status: 400,
@@ -82,9 +83,10 @@ export function toHttpError(error: unknown): { status: number; body: Record<stri
     };
   }
 
-  if (error instanceof Error && /facilitator/i.test(error.message)) {
+  if (isFacilitatorError(error)) {
     return {
-      status: 502,
+      status: 503,
+      retryAfter: FACILITATOR_RETRY_AFTER_SECONDS,
       body: {
         error: "Payment facilitator unavailable",
         message: "WalletLens could not reach the Coinbase CDP x402 facilitator. Retry shortly.",
@@ -101,6 +103,14 @@ export function toHttpError(error: unknown): { status: number; body: Record<stri
       code: "internal_error"
     }
   };
+}
+
+function isFacilitatorError(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const name = "name" in error ? String((error as { name?: unknown }).name) : "";
+  if (name === "FacilitatorTimeoutError" || name === "FacilitatorResponseError") return true;
+  const message = "message" in error ? String((error as { message?: unknown }).message) : "";
+  return /facilitator/i.test(message);
 }
 
 function isJsonParseError(error: unknown): boolean {
