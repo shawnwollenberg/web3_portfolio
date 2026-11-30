@@ -6,7 +6,8 @@
     "description": "Paid x402 API for EVM wallet reports, normalized portfolio snapshots, canonical Robinhood Stock Token enrichment, and enriched transaction history.",
     "contact": {
       "name": "wallyweb",
-      "url": "https://wallyweb.com"
+      "url": "https://wallyweb.com",
+      "email": "shawn@wallyweb.com"
     }
   },
   "servers": [
@@ -17,6 +18,7 @@
   "paths": {
     "/health": {
       "get": {
+        "security": [],
         "summary": "Health check",
         "responses": {
           "200": {
@@ -34,6 +36,7 @@
     },
     "/status": {
       "get": {
+        "security": [],
         "summary": "Machine-readable service status and resource index",
         "responses": {
           "200": {
@@ -51,6 +54,7 @@
     },
     "/discover": {
       "get": {
+        "security": [],
         "summary": "Machine-readable agent discovery entrypoint",
         "description": "Returns WalletLens capabilities, x402 payment details, free resource links, paid resources, supported chains, and copy-paste examples for agent clients. Start here when an agent is discovering what WalletLens can do.",
         "responses": {
@@ -69,6 +73,7 @@
     },
     "/wallets-to-try": {
       "get": {
+        "security": [],
         "summary": "Seed wallet addresses with direct WalletLens helper and paid URLs",
         "description": "Returns a human-readable page by default and JSON when requested with Accept: application/json or format=json. Use this endpoint to find valid EVM addresses, free ask/analyze/quote URLs, and direct paid /wallet-report URLs that trigger x402 negotiation.",
         "parameters": [
@@ -104,6 +109,7 @@
     },
     "/ask": {
       "get": {
+        "security": [],
         "summary": "Convert natural-language wallet intent into a paid WalletLens URL",
         "description": "Free helper for agent workflows. Use when a user asks to analyze a wallet, summarize a Base wallet, inspect token holdings, find USDC transfers, or get transaction history. The response detects an EVM address from q, recommends /wallet-report, /portfolio, or /tx-history, and returns quoteUrl plus paidUrl.",
         "parameters": [
@@ -137,6 +143,7 @@
     },
     "/analyze": {
       "get": {
+        "security": [],
         "summary": "Build a paid WalletLens URL from structured wallet params",
         "description": "Free helper for agents that already have an EVM address. Returns quoteUrl, paidUrl, price, network, and x402 next steps.",
         "parameters": [
@@ -178,6 +185,7 @@
     },
     "/preview": {
       "get": {
+        "security": [],
         "summary": "Free cached live WalletLens response preview",
         "description": "Returns a cached live portfolio response for the configured demo wallet so agents can evaluate WalletLens before paying. Arbitrary wallet lookups require the paid /portfolio endpoint.",
         "responses": {
@@ -196,6 +204,7 @@
     },
     "/preview/robinhood": {
       "get": {
+        "security": [],
         "summary": "Free cached Robinhood Stock Token preview",
         "description": "Returns a cached live Robinhood Chain portfolio for a public example wallet. The response demonstrates canonical Stock Token matching, bid/ask quotes, corporate-action multipliers, multiplier-adjusted midpoint values, trading capabilities, and trading-halt metadata without payment.",
         "responses": {
@@ -214,6 +223,7 @@
     },
     "/pricing": {
       "get": {
+        "security": [],
         "summary": "Human-readable pricing page",
         "responses": {
           "200": {
@@ -231,6 +241,7 @@
     },
     "/examples": {
       "get": {
+        "security": [],
         "summary": "Examples page or machine-readable examples",
         "parameters": [
           {
@@ -265,6 +276,7 @@
     },
     "/examples/portfolio": {
       "get": {
+        "security": [],
         "summary": "Free static sample shaped like paid /portfolio",
         "description": "Returns a sample normalized portfolio response so agents can inspect the paid /portfolio response shape before making an x402 payment.",
         "responses": {
@@ -283,6 +295,7 @@
     },
     "/examples/tx-history": {
       "get": {
+        "security": [],
         "summary": "Free static sample shaped like paid /tx-history",
         "description": "Returns a sample TxLens transaction history response so agents can inspect decoded transfer rows, direction counts, labels, and pagination shape before making an x402 payment.",
         "responses": {
@@ -301,6 +314,7 @@
     },
     "/examples/wallet-report": {
       "get": {
+        "security": [],
         "summary": "Free static sample shaped like paid /wallet-report",
         "description": "Returns a sample bundled wallet report with portfolio and transaction history sections so agents can inspect the paid response before making an x402 payment.",
         "responses": {
@@ -319,6 +333,7 @@
     },
     "/.well-known/x402": {
       "get": {
+        "security": [],
         "summary": "x402 discovery metadata alias",
         "description": "Alias for /.well-known/x402.json for clients that omit the .json suffix.",
         "responses": {
@@ -337,6 +352,7 @@
     },
     "/.well-known/x402.json": {
       "get": {
+        "security": [],
         "summary": "x402 discovery metadata",
         "responses": {
           "200": {
@@ -354,6 +370,7 @@
     },
     "/v2/x402/discovery/resources": {
       "get": {
+        "security": [],
         "summary": "Catalog-compatible x402 resource listing",
         "description": "Returns all WalletLens paid resources in a CDP Bazaar-compatible catalog shape. Compatibility aliases are also available at /x402/discovery/resources, /discovery/resources, /.well-known/x402/discovery/resources, and /v1/x402/discovery/resources.",
         "responses": {
@@ -372,6 +389,7 @@
     },
     "/.well-known/api-catalog": {
       "get": {
+        "security": [],
         "summary": "Machine-readable API catalog",
         "description": "Returns canonical OpenAPI, x402, MCP, preview, and flagship-resource links for automated API discovery.",
         "responses": {
@@ -390,6 +408,7 @@
     },
     "/apis.json": {
       "get": {
+        "security": [],
         "summary": "API catalog alias",
         "description": "Alias for /.well-known/api-catalog.",
         "responses": {
@@ -408,6 +427,7 @@
     },
     "/quote": {
       "get": {
+        "security": [],
         "summary": "Free quote and call guidance",
         "description": "Validates an intended wallet analysis request and returns price, payment network, required parameters, and copy-paste paid endpoint examples.",
         "parameters": [
@@ -733,6 +753,7 @@
     },
     "/llms.txt": {
       "get": {
+        "security": [],
         "summary": "LLM-friendly API index",
         "responses": {
           "200": {
@@ -750,6 +771,7 @@
     },
     "/llms-full.txt": {
       "get": {
+        "security": [],
         "summary": "Full LLM-friendly API documentation",
         "responses": {
           "200": {
