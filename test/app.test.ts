@@ -284,11 +284,30 @@ describe("agent request validation", () => {
     }
 
     const openapi = JSON.parse(readFileSync("public/openapi.json", "utf8")) as {
-      info?: { contact?: { name?: string; url?: string } };
-      paths?: Record<string, { get?: { description?: string; "x-payment-info"?: { price?: string; asset?: string; network?: string; payTo?: string } } }>;
+      info?: { contact?: { name?: string; url?: string; email?: string } };
+      paths?: Record<
+        string,
+        {
+          get?: {
+            description?: string;
+            security?: unknown[];
+            "x-payment-info"?: { price?: string; asset?: string; network?: string; payTo?: string };
+          };
+        }
+      >;
     };
     assert.equal(openapi.info?.contact?.name, "wallyweb");
     assert.equal(openapi.info?.contact?.url, "https://wallyweb.com");
+    assert.equal(openapi.info?.contact?.email, "shawn@wallyweb.com");
+    const paidPaths = new Set(["/portfolio", "/tx-history", "/wallet-report"]);
+    for (const [path, operations] of Object.entries(openapi.paths ?? {})) {
+      const security = operations.get?.security;
+      if (paidPaths.has(path)) {
+        assert.equal(security, undefined, path);
+      } else {
+        assert.deepEqual(security, [], path);
+      }
+    }
     for (const [path, price] of [
       ["/portfolio", "$0.005"],
       ["/tx-history", "$0.005"],
