@@ -460,7 +460,7 @@ function buildX402Discovery() {
     version: "1",
     service: "WalletLens",
     description:
-      "Agent-native EVM wallet intelligence for portfolio snapshots, token balances, Robinhood Stock Tokens, Base USDC activity, and enriched transaction history.",
+      "Use when an agent needs a wallet portfolio on Base, Robinhood Stock Tokens, a wallet report, or transfer history on Base, Ethereum, Optimism, Arbitrum, Polygon, and Robinhood Chain. Paid in USDC on eip155:8453.",
     baseUrl: config.publicBaseUrl,
     discovery: {
       canonical: `${config.publicBaseUrl}/.well-known/x402.json`,

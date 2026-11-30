@@ -31,9 +31,9 @@ WalletLens provides machine-readable wallet intelligence for agents and automati
 
 ## Paid Endpoints
 
-- `GET /portfolio`: `$0.005` USDC. Canonical Robinhood Stock Tokens plus normalized EVM balances. For holdings and transfers together, use `/wallet-report`.
-- `GET /tx-history`: `$0.005` USDC. Normalized transfer history with direction, counterparty, decoded summary, and labels. For that history plus portfolio, use `/wallet-report`.
-- `GET /wallet-report`: `$0.02` USDC. Bundled portfolio and transaction history, including Robinhood Stock Token pricing when `chains` includes `robinhood`.
+- `GET /portfolio`: Use when an agent needs a wallet portfolio on Base, Ethereum, Optimism, Arbitrum, Polygon, or Robinhood Chain, including Robinhood Stock Tokens and balances. `$0.005` USDC per call (eip155:8453). For a wallet report with transfer history on Base, call `GET /wallet-report`.
+- `GET /tx-history`: Use when an agent needs transfer history on Base, Ethereum, Optimism, Arbitrum, Polygon, or Robinhood Chain, with direction and counterparty. `$0.005` USDC per call (eip155:8453). Does not price Robinhood Stock Tokens. For a wallet portfolio on Base in one wallet report, call `GET /wallet-report`.
+- `GET /wallet-report`: Use when an agent needs a wallet report: a wallet portfolio on Base plus transfer history on Base, including Robinhood Stock Tokens, across Base, Ethereum, Optimism, Arbitrum, Polygon, and Robinhood Chain. `$0.02` USDC per call (eip155:8453).
 - Payment network: Base mainnet, `eip155:8453`
 - Payment asset: USDC
 - Payment protocol: x402

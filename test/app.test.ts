@@ -99,15 +99,23 @@ describe("agent request validation", () => {
       const header = response.headers.get("payment-required");
       assert.ok(header);
       const challenge = JSON.parse(Buffer.from(header, "base64url").toString("utf8")) as {
-        resource?: { description?: string; url?: string; mimeType?: string };
+        resource?: { description?: string; url?: string; mimeType?: string; serviceName?: string; tags?: string[] };
         accepts?: Array<{ payTo?: string; asset?: string }>;
       };
       const description = challenge.resource?.description ?? "";
       assert.ok(description.length > 0, `${path} description is empty`);
+      assert.match(description, /^Use when an agent needs /);
+      assert.match(description, /wallet portfolio on Base|transfer history on Base/);
+      assert.match(description, /Robinhood Stock Tokens/);
+      assert.match(description, /wallet report/);
+      assert.match(description, /Base, Ethereum, Optimism, Arbitrum, Polygon/);
+      assert.match(description, /Robinhood Chain/);
       assert.ok(
         description.length <= CDP_RESOURCE_DESCRIPTION_MAX,
         `${path} resource.description is ${description.length} characters; CDP rejects verify above 500`
       );
+      assert.equal(challenge.resource?.serviceName, "walletLens");
+      assert.deepEqual(challenge.resource?.tags, ["wallet", "portfolio", "transfers", "robinhood", "stock-tokens"]);
       assert.equal(challenge.resource?.mimeType, "application/json");
       assert.ok((challenge.resource?.url ?? "").length <= 2048);
       assert.ok((challenge.accepts?.[0]?.payTo ?? "").length <= 128);
@@ -273,6 +281,35 @@ describe("agent request validation", () => {
       assert.ok(text.includes(routeChainSupport.walletReport.note), `${file} is missing the wallet-report chain note`);
       assert.equal(text.includes("facilitator.x402.org"), false, file);
       assert.equal(text.includes("https://x402.org/facilitator"), false, file);
+    }
+
+    const openapi = JSON.parse(readFileSync("public/openapi.json", "utf8")) as {
+      info?: { contact?: { name?: string; url?: string } };
+      paths?: Record<string, { get?: { description?: string; "x-payment-info"?: { price?: string; asset?: string; network?: string; payTo?: string } } }>;
+    };
+    assert.equal(openapi.info?.contact?.name, "wallyweb");
+    assert.equal(openapi.info?.contact?.url, "https://wallyweb.com");
+    for (const [path, price] of [
+      ["/portfolio", "$0.005"],
+      ["/tx-history", "$0.005"],
+      ["/wallet-report", "$0.02"]
+    ] as const) {
+      const operation = openapi.paths?.[path]?.get;
+      assert.match(operation?.description ?? "", /^Use when an agent needs /);
+      assert.equal(operation?.["x-payment-info"]?.price, price);
+      assert.equal(operation?.["x-payment-info"]?.asset, "USDC");
+      assert.equal(operation?.["x-payment-info"]?.network, "eip155:8453");
+      assert.equal(operation?.["x-payment-info"]?.payTo, "0xA7c82E9775A9594c673E3Fde8a42D3D17dE2B957");
+    }
+
+    const discovery = (await (await fetch(`${baseUrl}/.well-known/x402.json`)).json()) as {
+      description?: string;
+      resources?: Array<{ description?: string }>;
+    };
+    assert.match(discovery.description ?? "", /wallet portfolio on Base/);
+    assert.equal(discovery.resources?.length, 3);
+    for (const resource of discovery.resources ?? []) {
+      assert.match(resource.description ?? "", /^Use when an agent needs /);
     }
 
     const home = await (await fetch(`${baseUrl}/`)).text();
