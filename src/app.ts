@@ -9,6 +9,7 @@ import { portfolioExample, txHistoryExample, walletReportExample } from "./schem
 import { getTxHistorySnapshot } from "./tx-history.js";
 import { getWalletReportSnapshot } from "./wallet-report.js";
 import { toHttpError } from "./http-errors.js";
+import type { FacilitatorClient } from "@x402/core/server";
 import { createPaymentMiddleware, paymentRouteConfig } from "./x402.js";
 
 const demoWallet = "0x52E29e0d2Aa49bfBfC548C0A9F2196F4aa51f3ea";
@@ -126,7 +127,7 @@ const previewTargets = {
 const previewCaches = new Map<string, PreviewCache>();
 const previewInFlight = new Map<string, Promise<PreviewCache>>();
 
-export function createApp() {
+export function createApp(options?: { facilitator?: FacilitatorClient }) {
   const app = express();
 
   app.use(express.json());
@@ -348,7 +349,7 @@ export function createApp() {
 
   app.use(validatePaidRouteQuery);
 
-  const paymentMiddleware = createPaymentMiddleware();
+  const paymentMiddleware = createPaymentMiddleware(options?.facilitator);
   if (paymentMiddleware) {
     app.use(paymentMiddleware);
   }
@@ -396,6 +397,7 @@ export function createApp() {
     if (res.headersSent) return;
     const httpError = toHttpError(error);
     if (httpError.status >= 500) console.error(error);
+    if (httpError.retryAfter) res.setHeader("Retry-After", String(httpError.retryAfter));
     res.status(httpError.status).json(httpError.body);
   });
 
