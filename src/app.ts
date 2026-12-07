@@ -243,6 +243,7 @@ export function createApp(options?: { facilitator?: FacilitatorClient }) {
         "/quote",
         "/.well-known/x402",
         "/.well-known/x402.json",
+        "/.well-known/402index-verify.txt",
         "/v2/x402/discovery/resources",
         "/.well-known/api-catalog",
         "/apis.json"
@@ -273,6 +274,10 @@ export function createApp(options?: { facilitator?: FacilitatorClient }) {
 
   app.get(["/.well-known/x402.json", "/.well-known/x402"], (_req, res) => {
     res.json(buildX402Discovery());
+  });
+
+  app.get("/.well-known/402index-verify.txt", (_req, res) => {
+    res.status(200).type("text/plain").send("1efcc9d778a63d9611a091e91e55e984ba86ab23c94eefb94a832c6093a11b5a\n");
   });
 
   app.get([...x402CatalogPaths], (req, res) => {
