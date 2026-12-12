@@ -331,6 +331,25 @@
         }
       }
     },
+    "/.well-known/402index-verify.txt": {
+      "get": {
+        "security": [],
+        "summary": "402index domain verification",
+        "description": "Returns the 402index.io domain verification token as plain text. This route is free and does not require an x402 payment.",
+        "responses": {
+          "200": {
+            "description": "Domain verification token",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/.well-known/x402": {
       "get": {
         "security": [],

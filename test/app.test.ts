@@ -195,6 +195,18 @@ describe("agent request validation", () => {
     }
   });
 
+  it("serves the 402index domain verification file without payment", async () => {
+    const response = await fetch(`${baseUrl}/.well-known/402index-verify.txt`, { redirect: "manual" });
+    assert.equal(response.status, 200);
+    assert.equal(response.redirected, false);
+    assert.equal(response.headers.get("location"), null);
+    assert.match(response.headers.get("content-type") ?? "", /^text\/plain\b/);
+    assert.equal(response.headers.get("payment-required"), null);
+    assert.equal(response.headers.get("x-payment-required"), null);
+    const body = await response.text();
+    assert.equal(body, "1efcc9d778a63d9611a091e91e55e984ba86ab23c94eefb94a832c6093a11b5a\n");
+  });
+
   it("returns API catalog metadata on observed discovery aliases", async () => {
     for (const path of ["/.well-known/api-catalog", "/apis.json"]) {
       const response = await fetch(`${baseUrl}${path}`);
