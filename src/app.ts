@@ -277,7 +277,7 @@ export function createApp(options?: { facilitator?: FacilitatorClient }) {
   });
 
   app.get("/.well-known/402index-verify.txt", (_req, res) => {
-    res.status(200).type("text/plain").send("1efcc9d778a63d9611a091e91e55e984ba86ab23c94eefb94a832c6093a11b5a\n");
+    res.status(200).type("text/plain").send("7ebb22388664ffd0b6f455df0f0b0d376ad394ec7ed754fb5636c117e701657f\n");
   });
 
   app.get([...x402CatalogPaths], (req, res) => {
