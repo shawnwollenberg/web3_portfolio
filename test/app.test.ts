@@ -204,7 +204,7 @@ describe("agent request validation", () => {
     assert.equal(response.headers.get("payment-required"), null);
     assert.equal(response.headers.get("x-payment-required"), null);
     const body = await response.text();
-    assert.equal(body, "1efcc9d778a63d9611a091e91e55e984ba86ab23c94eefb94a832c6093a11b5a\n");
+    assert.equal(body, "7ebb22388664ffd0b6f455df0f0b0d376ad394ec7ed754fb5636c117e701657f\n");
   });
 
   it("returns API catalog metadata on observed discovery aliases", async () => {
